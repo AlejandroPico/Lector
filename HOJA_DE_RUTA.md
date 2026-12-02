@@ -198,3 +198,9 @@ Actualización de activación: el titular registra el receptor 92B106F9 como Cus
 ## 2.13.1 — Accesos móviles sin recortes
 
 Corrección solicitada durante la prueba física: reunir los seis botones superiores derechos en un panel lateral al faltar anchura, con rótulos, animación, cierre, teclado y diez idiomas. Mantener controles de lectura centrados, desplazamiento sin barras, narración y acceso a todas las funciones en vertical/horizontal. Conservar botones únicos al cambiar de tamaño y no modificar el transporte Cast ni sustituir voces por otras.
+
+## 2.14 — Traer texto
+
+Autorizada el 2 de diciembre de 2026, tras publicar y verificar 2.13.1. Añadir entrada de texto pegado bajo Añadir carpeta, título opcional y elección de idioma. Reutilizar la importación TXT con almacenamiento voluntario, metadatos de idioma persistentes, temas, notas y posición. Facilitar una vista HTML normal para la traducción del navegador en web y devolver el resultado como borrador revisable sin modificar el original. Texto y mensajes acotados, sin HTML ejecutable, URL sin contenido y confirmación de recepción. Mantener diez idiomas y navegación móvil.
+
+El titular descarta importar URLs si ello exige instalar extensiones o recurrir a servicios de apoyo. No implementar esa variante ni utilizar proxies públicos. El servicio de traducción lo activa y gestiona el propio navegador; las pruebas locales simulan sus cambios de DOM, sin llamar a un traductor externo.

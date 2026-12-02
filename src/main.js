@@ -7,6 +7,8 @@ import {createChapterPreview} from './chapter-preview.js'
 import {createCatalogBatchTools} from './catalog-batch-ui.js'
 import {addCastMenu,createCastTools} from './cast-ui.js'
 import {createToolbarTools} from './toolbar-tools.js'
+import {createTextImport} from './text-import.js'
+import {textFile} from './text-document.js'
 import {createPersonalScenes} from './personal-scenes.js'
 import {createVoiceDiagnostics} from './voice-diagnostics-ui.js'
 import {addSyncMenus,createSyncTools,restoreSyncedBook} from './sync-tools.js'
@@ -277,7 +279,7 @@ $('#app').innerHTML = `
           <div><dt>Autor</dt><dd>Alejandro Pico</dd></div>
           <div><dt>Carácter</dt><dd>Proyecto personal</dd></div>
           <div><dt>Propósito</dt><dd>Lectura y escucha</dd></div>
-          <div><dt>Edición</dt><dd>Versión 2.13.1</dd></div>
+          <div><dt>Edición</dt><dd>Versión 2.14.0</dd></div>
         </dl>
       </aside>
       <div class="about-body">
@@ -1021,7 +1023,7 @@ async function openFile(file, saved) {
     imported = await importBook(file, text => $('#loading-text').textContent = text,saved??{})
     const title = saved?.catalogTitle || metadataText(imported.metadata?.title) || file.name
     const nextRecord = { id, title, filename: file.name, file: saved?.fileHandle ? undefined : $('#remember-file').checked ? file : undefined,
-      fileHandle: saved?.fileHandle, folderId: saved?.folderId, entryKey: saved?.entryKey, catalogTitle: saved?.catalogTitle, author: saved?.author ?? metadataText(imported.metadata?.author), coverBlob: saved?.coverBlob,
+      fileHandle: saved?.fileHandle, folderId: saved?.folderId, entryKey: saved?.entryKey, catalogTitle: saved?.catalogTitle, author: saved?.author ?? metadataText(imported.metadata?.author), coverBlob: saved?.coverBlob,textTitle:saved?.textTitle,textLanguage:saved?.textLanguage,
       notes: saved?.notes ?? [],deletedNotes:saved?.deletedNotes??[],positionUpdatedAt:saved?.positionUpdatedAt??0,narration:saved?.narration, pdfText:saved?.pdfText,pdfOptions:saved?.pdfOptions,cfi: saved?.cfi,anchorCFI:saved?.anchorCFI,readingStats:saved?.readingStats??{},navigationTrail:saved?.navigationTrail,
       coverSeen:saved?.coverSeen??Boolean(saved?.cfi), lastReadAt:Date.now(), fraction: Number.isFinite(saved?.fraction) ? saved.fraction : 0, updatedAt: Date.now() }
     clearTimeout(saveTimer)
@@ -1031,7 +1033,8 @@ async function openFile(file, saved) {
     pdfTools?.refresh()
     chapterStarts=[...new Set([0,...(book.toc??[]).map(item=>view.resolveNavigation(item.href)?.index).filter(Number.isInteger)])].sort((a,b)=>a-b)
     if ($('#speech-language').value === 'auto') {
-      settings.language = metadataText(book.metadata?.language) || currentLanguage()
+      const language=metadataText(book.metadata?.language)
+      settings.language = language&&language!=='und'?language:currentLanguage()
       syncVoices()
     }
     applySettings()
@@ -1059,6 +1062,7 @@ async function openFile(file, saved) {
     await cacheBookMetadata(book,record).catch(()=>{})
     await updateLibrary().catch(() => {})
     if (book.warning) toast(book.warning, 10000)
+    return true
   } catch (error) {
     imported?.destroy?.()
     if (book === imported) { view.close(); book = null; record = null; $('#audio-toggle').disabled = true; $('.reading-footer').hidden = true }
@@ -1454,6 +1458,11 @@ $('#open-file').onclick = () => { updateLibrary().catch(() => {}); $('#file-dial
 $('#choose-file').onclick = () => $('#file-input').click()
 $('#dismiss-file').onclick = () => $('#file-dialog').close()
 $('#file-input').onchange = () => { if ($('#file-input').files[0]) openFile($('#file-input').files[0]) }
+createTextImport({canTranslate:!platform.native&&!platform.desktop,openDocument:async value=>{
+  if(busy)throw Error(t('Espera a que termine de abrirse el documento.'))
+  const draft=textFile(value),id=await fileId(draft.file),previous=await getBook(id).catch(()=>null)
+  return openFile(draft.file,{...previous,id,textTitle:draft.title,textLanguage:draft.language})
+}})
 $('#audio-toggle').onclick = attempt(async()=>{await finishOpeningCover();await speech.toggle()})
 $('#audio-stop').onclick = () => speech.stop()
 $('#zen-toggle').onclick = () => setZen(!document.body.classList.contains('zen'))

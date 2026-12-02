@@ -1,0 +1,6 @@
+#bring-text {display:flex;margin:12px auto 0;}
+.text-import-dialog {width:min(720px,calc(100vw - 24px));padding:24px;scrollbar-width:none;}
+.text-import-dialog::-webkit-scrollbar {display:none;}
+.text-import-dialog textarea {min-height:180px;max-height:45dvh;resize:vertical;white-space:pre-wrap;}
+.text-import-dialog .editor-actions {flex-wrap:wrap;}
+@media(max-width:500px){.text-import-dialog {padding:18px;}.text-import-dialog textarea {min-height:150px;}}

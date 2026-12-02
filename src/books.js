@@ -1,6 +1,7 @@
 import DOMPurify from 'dompurify'
 import { makeBook } from 'foliate-js/view.js'
 import {pdfLines,orderedPDFLines,repeatedMargins} from './pdf-layout.js'
+import {textLanguage} from './text-document.js'
 
 export const escapeHTML = text => String(text ?? '').replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
@@ -53,16 +54,17 @@ function wrapBook(book) {
 
 export function htmlBook(parts, title, extra = {}) {
   const urls = new Map()
+  const language=textLanguage(extra.metadata?.language??'es')
   const sections = parts.map((part, index) => ({
     id: `section-${index}`, size: part.html.length,
     load() {
       if (!urls.has(index)) {
-        const html = sanitizeBookHTML(`<!doctype html><html lang="es"><head><title>${escapeHTML(title)}</title></head><body>${part.html}</body></html>`)
+        const html = sanitizeBookHTML(`<!doctype html><html lang="${language}"><head><title>${escapeHTML(title)}</title></head><body>${part.html}</body></html>`)
         urls.set(index, URL.createObjectURL(new Blob([html], { type: 'text/html' })))
       }
       return urls.get(index)
     },
-    createDocument() { return new DOMParser().parseFromString(sanitizeBookHTML(part.html), 'text/html') },
+    createDocument() { const doc=new DOMParser().parseFromString(sanitizeBookHTML(part.html), 'text/html');doc.documentElement.lang=language;return doc },
     unload() { URL.revokeObjectURL(urls.get(index)); urls.delete(index) },
     resolveHref(href) { return href.startsWith('#') ? `section-${index}${href}` : href },
   }))
@@ -72,7 +74,7 @@ export function htmlBook(parts, title, extra = {}) {
     return { index: Number.isFinite(index) ? index : 0, anchor: doc => fragment ? doc.getElementById(fragment) : null }
   }
   return {
-    metadata: { title, language: 'es' }, sections,
+    metadata: { title, language }, sections,
     toc: parts.map((part, index) => ({ label: part.label, href: `section-${index}`, subitems: part.subitems ?? [] })),
     resolveHref: resolve, splitTOCHref: href => href.split('#'),
     getTOCFragment: (doc, id) => id ? doc.getElementById(id) : doc.body,
@@ -185,7 +187,8 @@ export async function importBook(file, onProgress = () => {}, options={}) {
     const text = await file.text()
     const paragraphs = text.split(/\n\s*\n/).filter(value => value.trim())
     const html = paragraphs.map(value => `<p>${escapeHTML(value.trim()).replace(/\n/g, '<br>')}</p>`).join('')
-    return htmlBook([{ label: 'Texto', html }], file.name.replace(/\.[^.]+$/, ''))
+    const title=options.textTitle??file.name.replace(/\.[^.]+$/, '')
+    return htmlBook([{ label: 'Texto', html }],title,{metadata:{title,language:textLanguage(options.textLanguage??'es')}})
   }
   if (extension === 'doc') throw new Error('Para documentos Word antiguos (.doc), guarda primero una copia como .docx.')
   throw new Error('Formato no compatible. Puedes abrir EPUB, MOBI, AZW3, DOCX, PDF o TXT.')

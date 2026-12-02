@@ -1,5 +1,13 @@
 # Lector
 
+## Versión 2.14 · traer texto
+
+**Abrir documento → Traer texto**, debajo de Añadir carpeta, permite pegar contenido, indicar un título opcional y elegir su idioma. Se abre como un documento TXT con las apariencias, columnas, notas, progreso y narración del lector. Respeta la casilla de guardar el documento en el navegador; no descarga archivos ni consulta el portapapeles automáticamente.
+
+En la web, **Vista para traducir** abre el texto como una página normal, accesible a «Traducir» de Chrome o Edge. Tras traducir, selecciona el idioma del resultado y pulsa **Llevar al lector → Abrir texto**. La copia se revisa antes de abrirla y conserva el documento original. La aparición del aviso depende del navegador y sus ajustes; también puedes iniciar la traducción desde su menú. [Chrome](https://support.google.com/chrome/answer/173424?hl=es), [Edge](https://support.microsoft.com/en-us/edge/use-microsoft-translator-in-microsoft-edge-browser). La traducción la gestiona el servicio del navegador; Lector no incluye una API de traducción ni envía el contenido por su cuenta. Esta vista no se ofrece dentro de las aplicaciones nativas, que mantienen la entrada y lectura de texto.
+
+La pestaña de traducción conserva el contenido solo en memoria; recargarla requiere abrirla de nuevo desde Lector. No incluye texto en la URL y confirma que el lector recibió el borrador. No se implementa importación automática de otras webs por URL: el titular descarta extensiones, instalaciones y servicios de apoyo.
+
 ## Corrección 2.13.1 · herramientas en móvil
 
 En pantallas de hasta 900 píxeles, los accesos de la derecha se agrupan en **Herramientas**, un panel lateral con iconos y nombres. Todos quedan disponibles en vertical y horizontal, con desplazamiento sin barra visible y animación que respeta movimiento reducido. Al ampliar la pantalla regresan los mismos botones a la barra. Abrir menús o girar el dispositivo no detiene la narración.

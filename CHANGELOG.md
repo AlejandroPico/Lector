@@ -1,5 +1,16 @@
 # Historial de versiones
 
+## 2.14.0
+
+Lector 2.14.0 añade «Traer texto» debajo de Añadir carpeta. Permite pegar contenido con título opcional e idioma y abrirlo como un documento TXT, conservando temas, apariencias, columnas, anotaciones, progreso y lectura en voz alta. El guardado del texto respeta la casilla habitual; no se consulta el portapapeles ni se descargan archivos automáticamente.
+
+En la versión web, «Vista para traducir» presenta HTML normal para la función Traducir de Chrome o Edge. «Llevar al lector» devuelve un borrador que se revisa antes de abrirlo como copia. No cambia el original y conserva el idioma para narrar el resultado. La aparición del aviso y el servicio de traducción dependen del navegador; Lector no traduce ni envía fragmentos a una API por su cuenta. Las pruebas simulan los cambios de texto del navegador, sin acreditar su servicio real. Las aplicaciones nativas ofrecen pegar y leer, con la vista de traducción reservada al navegador.
+
+La vista auxiliar usa memoria, mensajes del origen y pestaña esperados, un identificador aleatorio, contenido acotado y confirmación de recepción. No pone texto en la URL ni interpreta HTML pegado. No se añaden extensiones, servidores de apoyo ni importación automática por URL.
+
+Interfaz en diez idiomas, favicon conservado y versiones Android/iOS actualizadas. Cast mantiene las capacidades y limitaciones de 2.13; esta actualización no cambia sus voces ni diagnostica los errores físicos de conexión pendientes.
+
+
 ## 2.13.1
 
 Lector 2.13.1 corrige los accesos recortados en móvil y pantallas estrechas. Los seis controles de la derecha se reúnen en un panel «Herramientas» con iconos y nombres, apertura y cierre animados, navegación por teclado y desplazamiento sin barra visible. Funciona en vertical y horizontal; mantiene los controles centrales de lectura y devuelve los accesos a la barra al ampliar la pantalla, sin duplicarlos ni detener la narración. Respeta movimiento reducido y los diez idiomas.
